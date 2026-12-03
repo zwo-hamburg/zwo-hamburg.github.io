@@ -420,6 +420,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #shop .ticket.sold-out .pill{background:transparent;color:var(--deep);border:1.5px solid var(--deep);cursor:default}
 .sold-stamp{position:absolute;left:44%;top:46%;transform:translate(-50%,-50%) rotate(-9deg);border:3px solid #b3261e;color:#b3261e;
   font-weight:800;font-size:clamp(24px,7.5vw,34px);letter-spacing:.04em;text-transform:uppercase;padding:4px 14px 2px;border-radius:6px;background:rgba(246,241,228,.85)}
+
+/* Phase 2 soon */
+.phase2{position:relative;z-index:4;margin:26px 0 30px;padding:26px 20px 30px;border:2.5px dashed var(--paper);border-radius:22px;text-align:center;color:var(--paper)}
+.phase2 .p2-tag{display:inline-block;background:var(--paper);color:var(--deep);border-radius:99px;padding:6px 14px;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.phase2 .p2-title{display:block;font-weight:500;font-size:clamp(60px,19vw,96px);line-height:.9;letter-spacing:-.06em;margin-top:14px}
+.phase2 .p2-soon{display:block;font-family:"Reenie",cursive;font-size:clamp(46px,14vw,70px);line-height:.9;color:#f2efe6;-webkit-text-stroke:.8px #f2efe6;transform:rotate(-4deg);margin-top:2px;animation:p2pulse 1.6s ease-in-out infinite}
+@keyframes p2pulse{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(-4deg) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.phase2 .p2-soon{animation:none}}
 </style>
 <link rel="preload" as="image" href="bg0.jpg"><link rel="preload" as="image" href="bg1.jpg"><link rel="preload" as="image" href="bg2.jpg"><link rel="preload" as="image" href="bg3.jpg"><link rel="preload" as="image" href="bg4.jpg"><link rel="preload" as="image" href="bg5.jpg">
 </head>
@@ -449,7 +457,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <div class="emboss" aria-hidden="true"></div>
         <div class="rule"></div>
         <p class="date"><span class="ev">ZWO-AFTERS · 18+</span>31.12.2026<small>ab 23.59 Uhr</small><small class="addr">Otto-Ernst-Straße 32 · Hamburg</small></p>
-        <button class="tw-btn" id="toShop" tabindex="-1">Buy ticket&nbsp;→</button>
+        <button class="tw-btn" id="toShop" tabindex="-1">Sold out&nbsp;→</button>
       </div>
     </div>
 
@@ -524,8 +532,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
     <h2 class="rz-h2" id="tixHead">Tickets</h2>
     <div class="rz-sold" id="soldBar">
-      <div class="rz-sold-top"><b>90 % ausverkauft</b><span>Nur noch wenige Tickets</span></div>
-      <div class="rz-sold-bar"><i style="width:90%"></i></div>
+      <div class="rz-sold-top"><b>Ausverkauft</b><span>250 von 250 Tickets weg · Danke!</span></div>
+      <div class="rz-sold-bar"><i style="width:100%"></i></div>
     </div>
     <div class="tickets">
       <article class="ticket sold-out">
@@ -541,18 +549,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <div class="t-stub" aria-hidden="true"><span>ZWO AFTERS</span></div>
         <div class="sold-stamp" aria-hidden="true">Ausverkauft</div>
       </article>
-      <article class="ticket">
+      <article class="ticket sold-out">
         <div class="t-main">
           <h3>Normales<br>Ticket</h3>
           <p class="t-sub">31.12.2026 · Einlass jederzeit</p>
           <p class="t-price" data-price="normal">15 €</p>
           <div class="t-foot">
             <p class="t-small">18+ · zzgl. 1,25 € Gebühr</p>
-            <button class="pill" data-ticket="normal">Buy now</button>
+            <button class="pill" data-ticket="normal" data-sold="1" disabled aria-disabled="true">Ausverkauft</button>
           </div>
         </div>
         <div class="t-stub" aria-hidden="true"><span>ZWO AFTERS</span></div>
+        <div class="sold-stamp" aria-hidden="true">Ausverkauft</div>
       </article>
+    </div>
+
+    <div class="phase2" aria-label="Phase 2 soon">
+      <span class="p2-tag">Next</span>
+      <b class="p2-title">Phase&nbsp;2</b>
+      <span class="p2-soon">soon</span>
     </div>
 
     <footer class="rz-foot">
@@ -731,7 +746,7 @@ if (!TICKETS_ON_SALE) {
   $("notify").remove();
   $("saleNote").remove();
   $("rzS1").textContent = "Tickets";
-  $("rzS2").textContent = "90 % ausverkauft";
+  $("rzS2").textContent = "Ausverkauft";
 }
 
 $("notifyForm") && $("notifyForm").addEventListener("submit", async e => {
