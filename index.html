@@ -99,7 +99,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .letter{z-index:2;left:7%;right:7%;top:5%;bottom:4%;
   transition:transform 1.1s cubic-bezier(.25,.8,.25,1) .85s}
 .letter .sheet{position:absolute;inset:0;z-index:0;filter:url(#torn-fine) drop-shadow(0 -2px 8px rgba(0,0,0,.35))}
-.letter .sheet .paper{--c:var(--letter)}
+.letter .sheet .paper{background:#28965a url(bg0.jpg) center top/170% auto repeat-y;animation:boil 1.2s steps(1) infinite}
+.letter .sheet .light{display:none}
 .envelope.open .letter{transform:translateY(calc(var(--h)*-.58))}
 
 .letter-content{position:absolute;z-index:1;left:0;right:0;top:5%;
@@ -107,29 +108,47 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   opacity:0;transition:opacity .6s ease 1.3s}
 .envelope.open .letter-content{opacity:1}
 
+/* Brief: nur Logo + Explore */
+.letter-content{top:4.5%}
+.l-logo{width:54%;height:auto;display:block;filter:drop-shadow(0 2px 0 rgba(22,61,39,.35));animation:lwob 1.2s steps(1) infinite}
+@keyframes lwob{0%{transform:rotate(-1.2deg)}33%{transform:rotate(.8deg) translateY(-1px)}66%{transform:rotate(-.3deg) translateX(1px)}}
+.tw-btn{position:relative;margin-top:calc(var(--w)*.03) !important;padding:.1em .6em .15em !important;border:0 !important;background:none !important;
+  font-family:"Reenie",cursive !important;text-transform:none !important;letter-spacing:.02em !important;font-size:calc(var(--w)*.105) !important;line-height:1;
+  color:#f6f1e4 !important;-webkit-text-stroke:.6px #f6f1e4;display:inline-flex;align-items:center;gap:.12em;transform:rotate(-4deg)}
+.tw-btn .scrib{position:absolute;left:-10%;top:-26%;width:120%;height:150%;overflow:visible;pointer-events:none}
+.tw-btn .scrib path,.tw-btn .ex-arrow path{fill:none;stroke:#f6f1e4;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.tw-btn .scrib path{opacity:0;animation:scr 1.2s steps(1) infinite}
+.tw-btn .scrib .s1{animation-delay:-.4s}.tw-btn .scrib .s2{animation-delay:-.8s}
+@keyframes scr{0%{opacity:1}33.33%{opacity:0}}
+.tw-btn .ex-arrow{width:.62em;height:.32em;overflow:visible;margin-top:.12em}
+.tw-btn .ex-arrow path{stroke-width:4}
+@media(hover:hover){.tw-btn:hover{transform:rotate(-1deg) scale(1.06)}}
+.tw-btn:active{transform:rotate(-4deg) scale(.95)}
+.tw-btn:focus-visible{outline:none}
+.tw-btn:focus-visible .scrib path{stroke-width:5}
+@media (prefers-reduced-motion:reduce){.l-logo,.tw-btn .scrib path{animation:none}.tw-btn .scrib .s0{opacity:1}}
 /* Prägung (Blindprägung) des Logos */
-.emboss{width:16%;aspect-ratio:1425/885;
+.emboss{width:19%;margin-bottom:calc(var(--w)*.03);aspect-ratio:1425/885;
   -webkit-mask:url("logo-bw.png") center/contain no-repeat;mask:url("logo-bw.png") center/contain no-repeat;
   background:rgba(70,55,30,.13);
   filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -.5px 0 rgba(60,40,10,.25))}
 .rule{width:56%;height:0;border-top:1px solid rgba(29,27,24,.55);margin:calc(var(--w)*.016) 0 calc(var(--w)*.014)}
-.date{font-family:"Typewriter",monospace;font-size:calc(var(--w)*.044);letter-spacing:.12em;line-height:1.45;text-transform:uppercase}
-.date small{display:block;font-size:.72em;letter-spacing:.2em;opacity:.75}
-.date .ev{display:block;font-size:.62em;letter-spacing:.26em;margin-bottom:.45em}
+.date{font-family:"Typewriter",monospace;font-size:calc(var(--w)*.058);letter-spacing:.08em;line-height:1.3;text-transform:uppercase;color:var(--ink)}
+.date small{display:block;font-size:.5em;letter-spacing:.16em;opacity:.55;margin-top:.7em}
+.date .ev{display:block;font-size:.44em;letter-spacing:.3em;opacity:.55;margin-bottom:.9em}
 .date small.addr{font-size:.5em;letter-spacing:.14em;margin-top:.5em;opacity:.7}
 
 .tw-btn{
-  margin-top:calc(var(--w)*.026);
+  margin-top:calc(var(--w)*.055);
   font-family:"Typewriter",monospace;text-transform:uppercase;
-  font-size:calc(var(--w)*.04);letter-spacing:.22em;
-  padding:.85em 1.5em .8em 1.7em;border:1.5px solid var(--ink);border-radius:999px;
-  color:var(--ink);background:transparent;pointer-events:none;
+  font-size:calc(var(--w)*.034);letter-spacing:.2em;
+  padding:.95em 1.9em .9em 2.1em;border:1.5px solid var(--ink);border-radius:999px;
+  color:var(--letter);background:var(--ink);pointer-events:none;
   transition:background .25s,color .25s,transform .25s;
 }
 .envelope.ready .tw-btn{pointer-events:auto}
-@media(hover:hover){.tw-btn:hover{background:var(--ink);color:var(--letter)}}
-.tw-btn:focus-visible{background:var(--ink);color:var(--letter);outline:none}
-.tw-btn:active{transform:scale(.97)}
+
+
 
 .pocket{z-index:3;filter:url(#torn) drop-shadow(0 -1px 2px rgba(0,0,0,.35));pointer-events:none}
 .pocket .shape{position:absolute;inset:0;clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}
@@ -468,10 +487,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="part letter">
       <div class="sheet"><div class="paper"></div><div class="light" style="opacity:.5"></div></div>
       <div class="letter-content">
-        <div class="emboss" aria-hidden="true"></div>
-        <div class="rule"></div>
-        <p class="date"><span class="ev">ZWO-AFTERS · 18+</span>31.12.2026<small>ab 23.59 Uhr</small><small class="addr">Otto-Ernst-Straße 32 · Hamburg</small></p>
-        <button class="tw-btn" id="toShop" tabindex="-1">Sold out&nbsp;→</button>
+        <img class="l-logo" src="logo-w.png" alt="ZWO">
+        <button class="tw-btn" id="toShop" tabindex="-1" aria-label="Explore">
+          <svg class="scrib" viewBox="0 0 260 104" aria-hidden="true"><path class="s0" d="M86.9,13.0 Q105.9,14.5 130.8,11.7 Q151.9,10.1 172.5,11.9 Q193.1,19.3 209.2,23.6 Q226.0,27.3 234.6,34.6 Q245.2,41.3 251.6,48.7 Q247.1,57.3 244.7,66.9 Q238.7,72.6 227.7,80.9 Q211.6,83.8 192.1,88.9 Q171.0,93.9 152.2,95.7 Q130.3,93.0 107.3,100.0 Q87.8,89.9 69.0,88.7 Q52.0,88.6 32.8,79.6 Q23.2,74.1 12.7,67.0 Q15.9,58.8 12.0,51.7 Q20.9,42.1 24.5,36.2 Q33.8,27.9 49.7,22.3 Q68.2,20.4 88.4,15.8 Q109.5,18.3 132.4,15.2 Q153.3,14.4 174.6,18.3 Q194.6,23.4 212.1,25.3"/><path class="s1" d="M87.0,14.1 Q109.4,12.4 129.4,11.2 Q149.7,14.6 173.9,10.6 Q191.6,17.2 211.5,23.9 Q223.9,27.4 238.7,32.5 Q247.7,42.4 247.8,49.1 Q245.8,55.7 239.4,65.2 Q236.9,70.9 224.0,77.3 Q208.1,86.1 192.4,86.8 Q172.4,93.4 149.5,95.8 Q130.3,100.4 110.0,95.2 Q87.5,97.0 68.1,87.6 Q50.2,86.2 39.2,78.4 Q27.0,72.2 17.2,64.6 Q9.6,58.6 13.5,50.9 Q16.2,43.7 25.3,36.5 Q39.1,28.7 53.1,24.7 Q69.0,16.8 88.9,16.1 Q110.0,14.6 130.6,17.9 Q153.3,13.2 176.0,16.9 Q193.5,21.6 214.7,29.4"/><path class="s2" d="M87.1,12.9 Q105.7,8.3 130.4,8.2 Q151.1,12.7 170.0,16.1 Q193.7,17.4 208.3,24.3 Q223.5,29.6 234.1,33.4 Q241.7,42.2 250.2,48.4 Q244.1,57.2 239.2,64.6 Q237.4,72.2 226.9,76.0 Q209.3,87.3 189.9,88.7 Q170.6,96.6 151.5,97.6 Q128.5,98.7 106.1,99.1 Q88.4,94.0 68.2,91.8 Q49.8,83.2 33.2,80.4 Q20.3,72.8 15.4,66.6 Q14.6,59.0 10.6,52.7 Q14.6,43.0 26.7,35.5 Q34.8,28.7 51.4,22.9 Q69.0,23.3 87.3,15.5 Q111.1,17.3 132.3,13.2 Q153.1,14.3 174.3,18.3 Q193.1,19.3 207.4,26.5"/></svg>
+          <span class="ex-t">explore</span>
+          <svg class="ex-arrow" viewBox="0 0 60 30" aria-hidden="true"><path d="M3 17 C 18 13, 34 19, 52 14 M40 5 C 45 9, 50 12, 54 14 C 49 17, 45 21, 42 26"/></svg>
+        </button>
       </div>
     </div>
 
