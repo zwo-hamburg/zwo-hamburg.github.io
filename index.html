@@ -421,6 +421,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sold-stamp{position:absolute;left:44%;top:46%;transform:translate(-50%,-50%) rotate(-9deg);border:3px solid #b3261e;color:#b3261e;
   font-weight:800;font-size:clamp(24px,7.5vw,34px);letter-spacing:.04em;text-transform:uppercase;padding:4px 14px 2px;border-radius:6px;background:rgba(246,241,228,.85)}
 
+/* Musik-Knopf */
+#soundBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:52px;height:52px;border-radius:50%;
+  border:0;background:#f6f1e4;color:#163d27;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+#soundBtn .eq{display:flex;align-items:flex-end;gap:3px;height:20px}
+#soundBtn .eq i{display:block;width:4px;height:5px;border-radius:2px;background:currentColor}
+#soundBtn.on .eq i{animation:eq .48s ease-in-out infinite alternate}
+#soundBtn.on .eq i:nth-child(2){animation-delay:-.16s}
+#soundBtn.on .eq i:nth-child(3){animation-delay:-.32s}
+#soundBtn.on .eq i:nth-child(4){animation-delay:-.08s}
+@keyframes eq{from{height:4px}to{height:20px}}
+#soundBtn .x{position:absolute;width:30px;height:2.5px;background:currentColor;border-radius:2px;transform:rotate(-45deg);opacity:0}
+#soundBtn.muted .x{opacity:1}
+@media (prefers-reduced-motion:reduce){#soundBtn.on .eq i{animation:none;height:14px}}
 /* Phase 2 soon */
 .phase2 .p2-dance{display:block;width:52%;max-width:210px;height:auto;margin:10px auto 0}
 .phase2{position:relative;z-index:4;margin:26px 0 30px;padding:26px 20px 30px;border:2.5px dashed var(--paper);border-radius:22px;text-align:center;color:var(--paper)}
@@ -494,6 +507,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </div>
   </div>
 </main>
+
+<audio id="bgm" src="house.m4a" loop preload="none" playsinline></audio>
+<button id="soundBtn" class="muted" type="button" aria-label="Musik an" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="x" aria-hidden="true"></span></button>
 
 <!-- ========================= 2) TICKET-SEITE ========================= -->
 <section id="shop" aria-hidden="true"><div class="rz-page">
@@ -751,6 +767,26 @@ if (!TICKETS_ON_SALE) {
   $("rzS2").textContent = "Ausverkauft";
 }
 
+/* ---------- House-Musik: startet beim ersten Tippen (z.B. Brief öffnen) ---------- */
+(function(){
+  const a=$("bgm"), b=$("soundBtn"); if(!a||!b) return;
+  let wantOff=false; try{ wantOff=localStorage.getItem("zwoSound")==="off"; }catch(e){}
+  let started=false;
+  const show=()=>{ const on=!a.paused && !a.muted;
+    b.classList.toggle("on",on); b.classList.toggle("muted",!on);
+    b.setAttribute("aria-pressed",on?"true":"false"); b.setAttribute("aria-label",on?"Musik aus":"Musik an"); };
+  const start=()=>{ a.muted=false; const p=a.play(); if(p&&p.then) p.then(show).catch(show); else show(); started=true; };
+  const first=e=>{ if(e.target.closest && e.target.closest("#soundBtn")) return; if(!started && !wantOff) start(); off(); };
+  const off=()=>["pointerdown","touchend","keydown"].forEach(ev=>removeEventListener(ev,first,true));
+  ["pointerdown","touchend","keydown"].forEach(ev=>addEventListener(ev,first,true));
+  b.addEventListener("click",e=>{ e.stopPropagation();
+    if(a.paused||a.muted){ wantOff=false; start(); try{localStorage.setItem("zwoSound","on");}catch(_){} }
+    else { a.pause(); wantOff=true; try{localStorage.setItem("zwoSound","off");}catch(_){} show(); }
+    off(); });
+  let wasOn=false;
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden){ wasOn=!a.paused; a.pause(); } else if(wasOn){ a.play().catch(()=>{}); } show(); });
+  a.addEventListener("play",show); a.addEventListener("pause",show);
+})();
 $("notifyForm") && $("notifyForm").addEventListener("submit", async e => {
   e.preventDefault();
   const mail = $("notifyMail").value.trim(), msg = $("notifyMsg");
