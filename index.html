@@ -455,6 +455,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #soundBtn.muted .x{opacity:1}
 @media (prefers-reduced-motion:reduce){#soundBtn.on .eq i{animation:none;height:14px}}
 /* Phase 2 soon */
+.phase2 .p2-cd{margin:12px 0 0;font-size:15px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.phase2 .p2-live .tickets{text-align:left;margin-top:18px;padding:0}
+.phase2 [hidden]{display:none!important}
+#shop a.pill{text-decoration:none;display:inline-block}
 .phase2 .p2-dance{display:block;width:52%;max-width:210px;height:auto;margin:10px auto 0}
 .phase2{position:relative;z-index:4;margin:26px 0 30px;padding:26px 20px 30px;border:2.5px dashed var(--paper);border-radius:22px;text-align:center;color:var(--paper)}
 .phase2 .p2-tag{display:inline-block;background:var(--paper);color:var(--deep);border-radius:99px;padding:6px 14px;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
@@ -735,11 +739,38 @@ html[data-theme="pink"] .pat{background-image:url(bg-pink-0.jpg);animation-name:
           </article>
         </div>
 
-        <div class="phase2" aria-label="Phase 2 soon">
-          <span class="p2-tag">Next</span>
-          <b class="p2-title">Phase&nbsp;2</b>
-          <img class="p2-dance" src="tanz.webp" width="380" height="500" alt="Zwei gezeichnete Figuren tanzen, Musiknoten fliegen" loading="lazy">
-          <span class="p2-soon">soon</span>
+        <div class="phase2" id="phase2" aria-label="Phase 2">
+          <div class="p2-pre" id="p2Pre">
+            <span class="p2-tag">Next</span>
+            <b class="p2-title">Phase&nbsp;2</b>
+            <img class="p2-dance" src="tanz.webp" width="380" height="500" alt="Zwei gezeichnete Figuren tanzen, Musiknoten fliegen" loading="lazy">
+            <span class="p2-soon">Mo · 11:00</span>
+            <p class="p2-cd" id="p2Cd">07.12.2026 · 11:00 Uhr</p>
+          </div>
+          <div class="p2-live" id="p2Live" hidden>
+            <span class="p2-tag">Jetzt live</span>
+            <b class="p2-title">Phase&nbsp;2</b>
+            <div class="tickets">
+          <article class="ticket">
+            <div class="t-main">
+              <h3>Early Bird</h3>
+              <p class="t-sub">31.12.2026 · Einlass bis 1:00 Uhr</p>
+              <p class="t-price">14 €</p>
+              <div class="t-foot"><p class="t-small">18+ · zzgl. 1,25 € Gebühr</p><a class="pill" href="https://buytickets.at/zwoafters/2537258">Buy now</a></div>
+            </div>
+            <div class="t-stub" aria-hidden="true"><span>ZWO AFTERS</span></div>
+          </article>
+          <article class="ticket">
+            <div class="t-main">
+              <h3>Normales<br>Ticket</h3>
+              <p class="t-sub">31.12.2026 · Einlass jederzeit</p>
+              <p class="t-price">18 €</p>
+              <div class="t-foot"><p class="t-small">18+ · zzgl. 1,25 € Gebühr</p><a class="pill" href="https://buytickets.at/zwoafters/2537258">Buy now</a></div>
+            </div>
+            <div class="t-stub" aria-hidden="true"><span>ZWO AFTERS</span></div>
+          </article>
+            </div>
+          </div>
         </div>
 
         <h3 class="ev-h">Fotos</h3>
@@ -970,6 +1001,32 @@ lb.addEventListener("touchend", e => { if (tx === null) return; const dx = e.cha
   let wasOn=false;
   document.addEventListener("visibilitychange",()=>{ if(document.hidden){ wasOn=!a.paused; a.pause(); } else if(wasOn){ a.play().catch(()=>{}); } show(); });
   a.addEventListener("play",show); a.addEventListener("pause",show);
+})();
+
+/* ---------- Phase 2: Verkauf startet automatisch am 07.12.2026 um 11:00 Uhr ---------- */
+(function(){
+  const P2_START = Date.parse("2026-12-07T11:00:00+01:00");
+  const box = document.getElementById("phase2"); if (!box) return;
+  const pre = document.getElementById("p2Pre"), live = document.getElementById("p2Live"), cd = document.getElementById("p2Cd");
+  const pad = n => String(n).padStart(2, "0");
+  function goLive(){
+    pre.hidden = true; live.hidden = false; box.classList.add("is-live");
+    const sold = document.querySelector(".card.ev .rz-sold");
+    if (sold) {
+      sold.parentNode.insertBefore(box, sold);
+      const b = sold.querySelector(".rz-sold-top b"); if (b) b.textContent = "Phase 1 · Ausverkauft";
+    }
+    const meta = document.querySelector(".card.ev .ev-meta b"); if (meta) meta.textContent = "Phase 2 live";
+  }
+  if (Date.now() >= P2_START) { goLive(); return; }
+  let iv;
+  const tick = () => {
+    const left = P2_START - Date.now();
+    if (left <= 0) { clearInterval(iv); goLive(); return; }
+    const sec = Math.floor(left / 1000), d = Math.floor(sec / 86400);
+    cd.innerHTML = "07.12.2026 · 11:00 Uhr<br>noch " + (d ? d + " T " : "") + pad(Math.floor(sec % 86400 / 3600)) + ":" + pad(Math.floor(sec % 3600 / 60)) + ":" + pad(sec % 60);
+  };
+  tick(); iv = setInterval(tick, 1000);
 })();
 </script>
 </body>
