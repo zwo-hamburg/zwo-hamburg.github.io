@@ -459,6 +459,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .phase2 .p2-live .tickets{text-align:left;margin-top:18px;padding:0}
 .phase2 [hidden]{display:none!important}
 #shop a.pill{text-decoration:none;display:inline-block}
+#shop .ticket .t-left{display:block;width:fit-content;margin:0 0 6px;background:var(--deep);color:var(--paper);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600;letter-spacing:.02em}
 .phase2 .p2-dance{display:block;width:52%;max-width:210px;height:auto;margin:10px auto 0}
 .phase2{position:relative;z-index:4;margin:26px 0 30px;padding:26px 20px 30px;border:2.5px dashed var(--paper);border-radius:22px;text-align:center;color:var(--paper)}
 .phase2 .p2-tag{display:inline-block;background:var(--paper);color:var(--deep);border-radius:99px;padding:6px 14px;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
@@ -751,7 +752,7 @@ html[data-theme="pink"] .pat{background-image:url(bg-pink-0.jpg);animation-name:
             <span class="p2-tag">Jetzt live</span>
             <b class="p2-title">Phase&nbsp;2</b>
             <div class="tickets">
-          <article class="ticket">
+          <article class="ticket" data-price="14">
             <div class="t-main">
               <h3>Early Bird</h3>
               <p class="t-sub">31.12.2026 · Einlass bis 1:00 Uhr</p>
@@ -760,7 +761,7 @@ html[data-theme="pink"] .pat{background-image:url(bg-pink-0.jpg);animation-name:
             </div>
             <div class="t-stub" aria-hidden="true"><span>ZWO AFTERS</span></div>
           </article>
-          <article class="ticket">
+          <article class="ticket" data-price="18">
             <div class="t-main">
               <h3>Normales<br>Ticket</h3>
               <p class="t-sub">31.12.2026 · Einlass jederzeit</p>
@@ -1027,6 +1028,53 @@ lb.addEventListener("touchend", e => { if (tx === null) return; const dx = e.cha
     cd.innerHTML = "07.12.2026 · 11:00 Uhr<br>noch " + (d ? d + " T " : "") + pad(Math.floor(sec % 86400 / 3600)) + ":" + pad(Math.floor(sec % 3600 / 60)) + ":" + pad(sec % 60);
   };
   tick(); iv = setInterval(tick, 1000);
+})();
+
+/* ---------- Live-Ticketstatus aus Ticket Tailor (wird von GitHub alle ~5 Min. aktualisiert) ---------- */
+(function(){
+  const box = document.getElementById("p2Live"); if (!box) return;
+  const RAW = "https://raw.githubusercontent.com/zwo-hamburg/zwo-hamburg.github.io/main/ticket-status.json";
+  async function load(){
+    for (const url of [RAW, "ticket-status.json"]) {
+      try {
+        const r = await fetch(url + "?t=" + Date.now(), {cache: "no-store"});
+        if (r.ok) return await r.json();
+      } catch (e) {}
+    }
+    return null;
+  }
+  function soldOut(card){
+    if (card.classList.contains("sold-out")) return;
+    card.classList.add("sold-out");
+    const a = card.querySelector("a.pill");
+    if (a) { const sp = document.createElement("span"); sp.className = "pill"; sp.textContent = "Ausverkauft"; a.replaceWith(sp); }
+    const left = card.querySelector(".t-left"); if (left) left.remove();
+    const st = document.createElement("div"); st.className = "sold-stamp"; st.setAttribute("aria-hidden", "true"); st.textContent = "Ausverkauft";
+    card.appendChild(st);
+  }
+  function apply(data){
+    if (!data || !Array.isArray(data.types)) return;
+    const cards = [...box.querySelectorAll(".ticket[data-price]")];
+    let soldCount = 0;
+    cards.forEach(card => {
+      const price = Number(card.dataset.price);
+      const t = data.types.find(x => Math.round(Number(x.price)) === price);
+      if (!t) return;
+      if (t.status === "sold_out") { soldOut(card); soldCount++; return; }
+      const n = Number(t.left);
+      let tag = card.querySelector(".t-left");
+      if (Number.isFinite(n) && n > 0 && n <= 10) {
+        if (!tag) { tag = document.createElement("p"); tag.className = "t-left"; card.querySelector(".t-price").before(tag); }
+        tag.textContent = "Nur noch " + n + " übrig";
+      } else if (tag) tag.remove();
+    });
+    if (cards.length && soldCount === cards.length) {
+      const tag = document.querySelector("#p2Live .p2-tag"); if (tag) tag.textContent = "Ausverkauft";
+      const meta = document.querySelector(".card.ev .ev-meta b"); if (meta && !box.hidden) meta.textContent = "Ausverkauft";
+    }
+  }
+  const run = () => load().then(apply);
+  run(); setInterval(run, 60000);
 })();
 </script>
 </body>
