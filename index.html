@@ -749,17 +749,18 @@ html[data-theme="pink"] .pat{background-image:url(bg-pink-0.jpg);animation-name:
             <p class="p2-cd" id="p2Cd">07.12.2026 · 11:00 Uhr</p>
           </div>
           <div class="p2-live" id="p2Live" hidden>
-            <span class="p2-tag">Jetzt live</span>
+            <span class="p2-tag">Ausverkauft</span>
             <b class="p2-title">Phase&nbsp;2</b>
             <div class="tickets">
-          <article class="ticket" data-price="14">
+          <article class="ticket sold-out" data-price="14">
             <div class="t-main">
               <h3>Early Bird</h3>
               <p class="t-sub">31.12.2026 · Einlass bis 1:00 Uhr</p>
               <p class="t-price">14 €</p>
-              <div class="t-foot"><p class="t-small">18+ · zzgl. 1,25 € Gebühr</p><a class="pill" href="https://buytickets.at/zwoafters/2537258">Buy now</a></div>
+              <div class="t-foot"><p class="t-small">18+ · zzgl. 1,25 € Gebühr</p><span class="pill">Ausverkauft</span></div>
             </div>
             <div class="t-stub" aria-hidden="true"><span>ZWO AFTERS</span></div>
+            <div class="sold-stamp" aria-hidden="true">Ausverkauft</div>
           </article>
           <article class="ticket sold-out" data-price="18">
             <div class="t-main">
@@ -773,6 +774,13 @@ html[data-theme="pink"] .pat{background-image:url(bg-pink-0.jpg);animation-name:
           </article>
             </div>
           </div>
+        </div>
+
+        <div class="phase2 phase3" id="phase3" aria-label="Phase 3">
+          <span class="p2-tag">Next</span>
+          <b class="p2-title">Phase&nbsp;3</b>
+          <img class="p2-dance" src="tanz.webp" width="380" height="500" alt="Zwei gezeichnete Figuren tanzen, Musiknoten fliegen" loading="lazy">
+          <span class="p2-soon">coming soon</span>
         </div>
 
         <h3 class="ev-h">Fotos</h3>
@@ -1018,7 +1026,8 @@ lb.addEventListener("touchend", e => { if (tx === null) return; const dx = e.cha
       sold.parentNode.insertBefore(box, sold);
       const b = sold.querySelector(".rz-sold-top b"); if (b) b.textContent = "Phase 1 · Ausverkauft";
     }
-    const meta = document.querySelector(".card.ev .ev-meta b"); if (meta) meta.textContent = "Phase 2 live";
+    const p3 = document.getElementById("phase3"); if (p3) box.parentNode.insertBefore(p3, box);
+    const meta = document.querySelector(".card.ev .ev-meta b"); if (meta) meta.textContent = "Phase 3 coming soon";
   }
   if (Date.now() >= P2_START) { goLive(); return; }
   let iv;
@@ -1071,7 +1080,7 @@ lb.addEventListener("touchend", e => { if (tx === null) return; const dx = e.cha
     });
     if (cards.length && soldCount === cards.length) {
       const tag = document.querySelector("#p2Live .p2-tag"); if (tag) tag.textContent = "Ausverkauft";
-      const meta = document.querySelector(".card.ev .ev-meta b"); if (meta && !box.hidden) meta.textContent = "Ausverkauft";
+      const meta = document.querySelector(".card.ev .ev-meta b"); if (meta && !box.hidden) meta.textContent = "Phase 3 coming soon";
     }
   }
   const run = () => load().then(apply);
