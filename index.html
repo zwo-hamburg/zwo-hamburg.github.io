@@ -785,26 +785,28 @@ html[data-theme="pink"] .pat{background-image:url(bg-pink-0.jpg);animation-name:
             <p class="p2-cd" id="p3Cd">14.12.2026 · 10:00 Uhr</p>
           </div>
           <div class="p2-live" id="p3Live" hidden>
-            <span class="p2-tag">Jetzt live</span>
+            <span class="p2-tag">Ausverkauft</span>
             <b class="p2-title">Phase&nbsp;3</b>
             <div class="tickets">
-          <article class="ticket" data-price="16">
+          <article class="ticket sold-out" data-price="16">
             <div class="t-main">
               <h3>Early Bird</h3>
               <p class="t-sub">31.12.2026 · Einlass bis 1:00 Uhr</p>
               <p class="t-price">16 €</p>
-              <div class="t-foot"><p class="t-small">18+ · zzgl. 1,25 € Gebühr</p><a class="pill" href="https://buytickets.at/zwoafters/2537258">Buy now</a></div>
+              <div class="t-foot"><p class="t-small">18+ · zzgl. 1,25 € Gebühr</p><span class="pill">Ausverkauft</span></div>
             </div>
             <div class="t-stub" aria-hidden="true"><span>ZWO AFTERS</span></div>
+            <div class="sold-stamp" aria-hidden="true">Ausverkauft</div>
           </article>
-          <article class="ticket" data-price="20">
+          <article class="ticket sold-out" data-price="20">
             <div class="t-main">
               <h3>Normales<br>Ticket</h3>
               <p class="t-sub">31.12.2026 · Einlass jederzeit</p>
               <p class="t-price">20 €</p>
-              <div class="t-foot"><p class="t-small">18+ · zzgl. 1,25 € Gebühr</p><a class="pill" href="https://buytickets.at/zwoafters/2537258">Buy now</a></div>
+              <div class="t-foot"><p class="t-small">18+ · zzgl. 1,25 € Gebühr</p><span class="pill">Ausverkauft</span></div>
             </div>
             <div class="t-stub" aria-hidden="true"><span>ZWO AFTERS</span></div>
+            <div class="sold-stamp" aria-hidden="true">Ausverkauft</div>
           </article>
             </div>
           </div>
@@ -1075,7 +1077,7 @@ lb.addEventListener("touchend", e => { if (tx === null) return; const dx = e.cha
   const pad = n => String(n).padStart(2, "0");
   function goLive(){
     pre.hidden = true; live.hidden = false; box.classList.add("is-live");
-    if (meta) meta.textContent = "Phase 3 live";
+    if (meta) meta.textContent = "Ausverkauft";
   }
   if (Date.now() >= P3_START) { goLive(); return; }
   if (meta) meta.textContent = "Phase 3 · Mo 10:00";
